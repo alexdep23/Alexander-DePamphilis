@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Alexander Depamphilis, Boubacar Bah, and Guanhao Jing">
+<meta name="dcterms.date" content="2026-11-08">
+
+<title>Group Project Plan</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="DATA613_Project_Plan_RStudio_files/libs/clipboard/clipboard.min.js"></script>
+<script src="DATA613_Project_Plan_RStudio_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="DATA613_Project_Plan_RStudio_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="DATA613_Project_Plan_RStudio_files/libs/quarto-html/popper.min.js"></script>
+<script src="DATA613_Project_Plan_RStudio_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="DATA613_Project_Plan_RStudio_files/libs/quarto-html/anchor.min.js"></script>
+<link href="DATA613_Project_Plan_RStudio_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="DATA613_Project_Plan_RStudio_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="DATA613_Project_Plan_RStudio_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="DATA613_Project_Plan_RStudio_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="DATA613_Project_Plan_RStudio_files/libs/bootstrap/bootstrap-efbb37e9afcc02144ebbc7afd12a776f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Group Project Plan</h1>
+<p class="subtitle lead">U.S. Respiratory Disease Transmission Explorer</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Alexander Depamphilis, Boubacar Bah, and Guanhao Jing </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 8, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="administration" class="level2">
+<h2 class="anchored" data-anchor-id="administration">1. Administration</h2>
+<p><strong>App title:</strong> U.S. Respiratory Disease Transmission Explorer<br>
+<strong>Course:</strong> DATA 413 / DATA 613 (Fall 2026)<br>
+<strong>Group members:</strong> Alex DePamphilis, Boubacar, and Guanhao Jing.</p>
+</section>
+<section id="topic-data-and-literature-review" class="level2">
+<h2 class="anchored" data-anchor-id="topic-data-and-literature-review">2. Topic, Data, and Literature Review</h2>
+<p>This project will examine how transmission trends differ among <strong>COVID-19, influenza, and respiratory syncytial virus (RSV)</strong> across U.S. states and over time. We plan to use the Centers for Disease Control and Prevention (CDC) public <em>Epidemic Trends and Rt</em> dataset, which provides time-varying reproduction-number estimates (<span class="math inline">\(R_t\)</span>), growth categories, dates, and geographic identifiers at national, state, and health service area levels (CDC, 2026c). The app will focus on state-level comparisons, with regional detail if feasible.</p>
+<p>Our literature and methods review is preliminary. The starting sources are the CDC epidemic-trends overview and the CDC explanation of the modeling approach used to estimate <span class="math inline">\(R_t\)</span> (CDC, 2026a, 2026b). We will review these sources further before selecting statistical tests. The source dataset supplies <strong>transmission estimates</strong>, not a direct series of raw case or death counts.</p>
+</section>
+<section id="use-case-and-questions-of-interest" class="level2">
+<h2 class="anchored" data-anchor-id="use-case-and-questions-of-interest">3. Use Case and Questions of Interest</h2>
+<p>The Shiny application will allow users to explore and compare respiratory-disease transmission trends across the United States. Using CDC estimates of the time-varying reproduction number (<span class="math inline">\(R_t\)</span>), users will investigate how COVID-19 transmission compares with influenza and RSV across different states and periods. It is intended for people interested in respiratory-disease patterns and geographic or temporal differences.</p>
+<p>The main questions are:</p>
+<ol type="1">
+<li>How do COVID-19 transmission trends compare with influenza and RSV over time?</li>
+<li>Which of the three diseases has the highest estimated <span class="math inline">\(R_t\)</span> in a selected state and period?</li>
+<li>Do the three respiratory diseases show similar seasonal transmission patterns?</li>
+<li>How do transmission trends differ across U.S. states?</li>
+<li>How frequently does each disease change between growing, stable, and declining transmission categories?</li>
+</ol>
+</section>
+<section id="app-concept" class="level2">
+<h2 class="anchored" data-anchor-id="app-concept">4. App Concept</h2>
+<p><strong>General layout.</strong> The app will use a clean dashboard with a sidebar and tabs for charts, data tables, and statistical summaries. Users will select states, illnesses, date ranges, and available measurements. A light background, consistent colors, labeled graphs, and simple navigation will support accessibility.</p>
+<p><strong>User data manipulation.</strong> Selections will filter the dataset and automatically update graphs, tables, and summary values. Users may select multiple states or diseases for comparison.</p>
+<p><strong>Numerical and graphical analysis.</strong> Line charts will show estimated <span class="math inline">\(R_t\)</span> over time, and bar charts will compare states or diseases within selected periods. Where feasible, the app will include a state-level map, trend-category counts, summary statistics, and downloadable tables. Case/death graphs discussed in the initial concept would require an additional appropriate data source and are not assumed to be in the CDC <span class="math inline">\(R_t\)</span> dataset.</p>
+</section>
+<section id="proposed-statistical-models-and-tests" class="level2">
+<h2 class="anchored" data-anchor-id="proposed-statistical-models-and-tests">5. Proposed Statistical Models and Tests</h2>
+<p>The primary analysis will be descriptive: summaries of <span class="math inline">\(R_t\)</span>, trend categories, and differences across diseases, states, and periods. We may explore correlations, linear regression, or ANOVA <strong>if appropriate variables are available and model assumptions are reasonable</strong>. Any inferential analysis will account for the fact that <span class="math inline">\(R_t\)</span> values are modeled estimates rather than independent raw infection observations. The statistical methods may change after data preparation.</p>
+</section>
+<section id="ethical-review" class="level2">
+<h2 class="anchored" data-anchor-id="ethical-review">6. Ethical Review</h2>
+<p>The proposed app uses public, aggregated CDC data; we do not plan to collect personal identifiers. However, estimates can be affected by missing reports, data revisions, differences in emergency-department use, and model assumptions. Some locations or periods may have no reliable estimate. We will identify the CDC as the data source, retain missing-value labels, and describe uncertainty instead of treating estimates as exact measurements. Most importantly, <span class="math inline">\(R_t\)</span> indicates the <strong>direction of transmission</strong>, not how many people are sick or how severe disease is (CDC, 2026b). The app will be an educational analysis tool, not medical advice.</p>
+</section>
+<section id="group-responsibilities" class="level2">
+<h2 class="anchored" data-anchor-id="group-responsibilities">7. Group Responsibilities</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Group member</th>
+<th style="text-align: left;">Planned responsibilities</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Boubacar</strong></td>
+<td style="text-align: left;">Administration, topic and data sources, literature-review status, and use case (Sections 1–3).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Alex DePamphilis</strong></td>
+<td style="text-align: left;">App layout, filters, visualizations, theme, and proposed statistical methods (Sections 4–5).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Guanhao Jing</strong></td>
+<td style="text-align: left;">Ethical review, task allocation, collaboration workflow, schedule, and final document formatting/references (Sections 6–10).</td>
+</tr>
+</tbody>
+</table>
+<p>All members will review the integrated plan and contribute to app development and testing.</p>
+</section>
+<section id="collaboration-and-branching" class="level2">
+<h2 class="anchored" data-anchor-id="collaboration-and-branching">8. Collaboration and Branching</h2>
+<p>For this proposal, members will draft assigned sections separately and share them by email or GitHub; the sections will be merged into one Quarto (<code>.qmd</code>) document and rendered to HTML. For app development, we propose using a shared GitHub repository. Each member can work in a separate feature branch, commit logical changes, and merge reviewed work into the main branch. Group messages will be used for decisions, questions, and coordination.</p>
+</section>
+<section id="proposed-project-schedule" class="level2">
+<h2 class="anchored" data-anchor-id="proposed-project-schedule">9. Proposed Project Schedule</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Dates (tentative)</th>
+<th style="text-align: left;">Milestone</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Nov.&nbsp;8</strong></td>
+<td style="text-align: left;">Submit joint project plan.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Nov.&nbsp;9–13</strong></td>
+<td style="text-align: left;">Obtain CDC data; confirm variables and scope.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Nov.&nbsp;14–18</strong></td>
+<td style="text-align: left;">Clean data and create analysis-ready tables.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Nov.&nbsp;19–25</strong></td>
+<td style="text-align: left;">Build Shiny layout, filters, maps, and trend charts.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Nov.&nbsp;26–30</strong></td>
+<td style="text-align: left;">Add summaries/tests, integrate code, and test.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Dec.&nbsp;1–3</strong></td>
+<td style="text-align: left;">Proposed code cutoff, final quality check, and vignette; adjust to the instructor’s actual final deadline.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">10. References</h2>
+<p>Centers for Disease Control and Prevention. (2026a). <em>Behind the model: CDC’s tools to assess epidemic trends.</em> https://www.cdc.gov/cfa-behind-the-model/php/data-research/rt-estimates/index.html</p>
+<p>Centers for Disease Control and Prevention. (2026b). <em>Current epidemic trends (based on Rt).</em> https://www.cdc.gov/cfa-modeling-and-forecasting/rt-estimates/index.html</p>
+<p>Centers for Disease Control and Prevention. (2026c). <em>Epidemic trends and Rt: COVID-19, influenza, and RSV at national, state, local level</em> [Data set]. https://data.cdc.gov/Center-for-Forecasting-and-Outbreak-Analytics/Epidemic-Trends-and-Rt-COVID-19-Influenza-and-RSV-/ahfs-x44r</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
